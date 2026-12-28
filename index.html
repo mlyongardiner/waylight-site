@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Waylight: a travel passport for iPhone and iPad</title>
+<meta name="description" content="Every place you've been, lit up on a globe and stamped in a passport. Free for iPhone and iPad.">
+<meta name="theme-color" content="#060914">
+<meta name="apple-itunes-app" content="app-id=6849316032">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Waylight: every place you've been, lit up">
+<meta property="og:description" content="A travel passport for iPhone and iPad.">
+<meta property="og:image" content="https://waylight.earth/img/share.jpg">
+<meta property="og:url" content="https://waylight.earth/">
+<link rel="canonical" href="https://waylight.earth/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <a class="mark" href="#main" aria-label="Waylight, top of the page"><img src="img/icon.png" width="34" height="34" alt=""></a>
+  <nav aria-label="On this page"><a href="#inside">Features</a><a href="#plus">Plus</a><a href="#questions">Questions</a><a href="support/">Support</a></nav>
+  <a class="button small" href="https://apps.apple.com/app/id6849316032">Get the app</a>
+</header>
+
+<main id="main">
+<div class="stage" id="stage">
+  <div class="scene">
+    <div class="rise" aria-hidden="true">
+      <figure><img src="img/import.webp" width="702" height="889" alt=""></figure>
+      <figure><img src="img/passport.webp" width="702" height="1527" alt="" fetchpriority="high"></figure>
+      <figure><img src="img/japan.webp" width="702" height="889" alt=""></figure>
+    </div>
+    <img class="still" src="img/globe.webp" width="1200" height="1200" alt="">
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <div class="tale" id="tale" aria-hidden="true">
+      <p class="year" id="year">2022</p>
+      <svg id="stamp" viewBox="-150 -150 300 300" width="300" height="300"><g fill="none" stroke="currentColor"><circle r="140" stroke-width="7"/><circle r="126" stroke-width="2.5"/><path d="M-84-17H84M-84 19H84" stroke-width="2.5"/></g><g fill="currentColor" text-anchor="middle"><text id="s1" y="-34"></text><text id="s2" y="9"></text><text id="s3" y="50"></text></g></svg>
+      <p class="where" id="where"></p>
+      <p class="total" id="total"></p>
+      <ol id="rail"><li>2022</li><li>2023</li><li>2024</li><li>2025</li><li>2026</li></ol>
+    </div>
+  </div>
+
+  <section class="hero" id="hero" aria-labelledby="title">
+    <div id="say">
+      <h1 id="title">Every place <span>you’ve been,</span> <span>lit up.</span></h1>
+      <p class="lede">Waylight is a travel passport for iPhone and iPad. Your countries glow on a living globe, and every trip gets a stamp.</p>
+      <div class="ask">
+        <label><span class="hide">Light up a country</span><select id="picker"><option value="">Where have you been?</option></select></label>
+        <a class="button" href="https://apps.apple.com/app/id6849316032">Get Waylight</a>
+      </div>
+      <p class="mine"><b id="count">23 countries</b> <span id="note" aria-live="polite">on an invented map.</span> <button id="again" type="button" hidden>Start over</button></p>
+    </div>
+  </section>
+
+  <section class="ten" aria-labelledby="ten">
+    <h2 id="ten">Five years of trips. <span>Watch them light up.</span></h2>
+    <p class="hide">An invented traveler’s passport: Mexico and Argentina in 2022, Portugal in 2023, Italy in 2024, Thailand and Japan in 2025 and Australia in 2026.</p>
+  </section>
+</div>
+
+<section class="sheet" id="inside" aria-labelledby="bring">
+  <div class="wrap two">
+    <div>
+      <h2 id="bring">Your old trips <span>are already waiting</span></h2>
+      <p class="lede">Bring in years of travel at once. You see what Waylight found before anything is saved.</p>
+      <div class="tabs" role="tablist" aria-label="Ways to bring in trips" aria-orientation="vertical">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>Your photos</b><span>It reads only when and where each one was taken.</span></button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>Airline screenshots</b><span>Your booking code, seat and name are dropped.</span></button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>Other travel apps</b><span>Flight trackers, trip planners and location history.</span></button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><b>Or from memory</b><span>Pick a year and tick everywhere you went.</span></button>
+      </div>
+    </div>
+    <div class="panels">
+      <div class="panel shown" role="tabpanel" id="p1" aria-labelledby="t1">
+        <p class="cap">What Waylight reads from a photo</p>
+        <ul class="photos">
+          <li class="a"><b>Kyoto</b>12 Apr 2016</li><li class="b"><b>Reykjavík</b>3 Sept 2017</li><li class="c"><b>Marrakesh</b>8 Mar 2019</li>
+          <li class="d"><b>Sydney</b>2 Nov 2019</li><li class="e"><b>Vancouver</b>30 Aug 2021</li><li class="f"><b>Porto</b>14 Nov 2026</li>
+        </ul>
+        <p class="foot">A date and a place. Never the picture.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+        <p class="cap">From a screenshot of your trip</p>
+        <dl class="ticket">
+          <div><dt>From</dt><dd>Lisbon</dd></div><div><dt>To</dt><dd>Marrakesh</dd></div><div><dt>Date</dt><dd>8 Mar 2019</dd></div>
+          <div class="gone"><dt>Name</dt><dd><s>Alex Moreno</s><em>Dropped</em></dd></div><div class="gone"><dt>Seat</dt><dd><s>14C</s><em>Dropped</em></dd></div><div class="gone"><dt>Booking code</dt><dd><s>EXAMPLE</s><em>Dropped</em></dd></div>
+        </dl>
+        <p class="foot">Read on your device. Never uploaded or kept.</p>
+      </div>
+      <div class="panel phone" role="tabpanel" id="p3" aria-labelledby="t3">
+        <figure><img src="img/import.webp" width="702" height="889" loading="lazy" decoding="async" alt="An import on iPhone: 26 new countries from 42 flights, with cards for Portugal, Italy, the United States, France and Denmark."></figure>
+      </div>
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+        <p class="cap">Where did you go in 2019?</p>
+        <div class="ticks" id="ticks"><button aria-pressed="true">Morocco</button><button aria-pressed="true">Australia</button><button aria-pressed="false">Greece</button><button aria-pressed="false">Kenya</button><button aria-pressed="false">Norway</button><button aria-pressed="false">Peru</button><button aria-pressed="false">Vietnam</button><button aria-pressed="false">Singapore</button><button aria-pressed="false">New Zealand</button></div>
+        <p class="foot" id="ticked" aria-live="polite">Add 2 countries to 2019</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap grid" aria-labelledby="more">
+  <h2 id="more">A page for every country, <span>and more to open</span></h2>
+  <article class="card wide">
+    <div><h3>A stamp for every trip</h3><p>Every country has its own paper, ink and stamp. When it’s night there, the page goes dark and the ink glows.</p></div>
+    <img src="img/book.webp" width="1442" height="1204" loading="lazy" decoding="async" alt="The passport open on iPad. Singapore’s page is pale, with a blue stamp, at 11 in the morning. Spain’s is dark at 4 in the morning, with four glowing stamps: Valencia, Granada, Barcelona and Madrid.">
+  </article>
+  <article class="card now">
+    <div><h3>Lit by the real sun</h3><p>The globe and every page follow the time there, right now.</p></div>
+    <ul id="clocks">
+      <li data-at="Asia/Tokyo 135.8 35"><b>Kyoto</b><span></span></li><li data-at="Australia/Sydney 151.2 -33.9"><b>Sydney</b><span></span></li>
+      <li data-at="Europe/Lisbon -8.6 41.1"><b>Porto</b><span></span></li><li data-at="America/Argentina/Buenos_Aires -58.4 -34.6"><b>Buenos Aires</b><span></span></li><li data-at="America/Vancouver -123.1 49.3"><b>Vancouver</b><span></span></li>
+    </ul>
+  </article>
+  <article class="card tall">
+    <div><h3>See where you’ve both been</h3><p>Invite a friend and compare maps. They see your countries, and only what else you turn on. Never your dates, notes or photos.</p></div>
+    <figure><img src="img/friends.webp" width="702" height="889" loading="lazy" decoding="async" alt="The Friends tab on iPhone, with three invented friends and how many countries you’ve both been to."></figure>
+  </article>
+  <article class="card tall">
+    <div><h3>Your year in review</h3><p>The countries, cities and days of your year, ready to share.</p></div>
+    <figure><img src="img/year.webp" width="702" height="889" loading="lazy" decoding="async" alt="Year in review on iPhone: 2026, a year in places, with 5 countries lit on a map."></figure>
+  </article>
+  <article class="card stack">
+    <div><h3>Travel together</h3><p>Start a trip and stamp one book between you, with up to 20 people.</p></div>
+    <div><h3>Follow travel creators</h3><p>Open a creator’s link and see their countries on your globe. They can’t see yours.</p><p class="soon">Coming in the next update, 1.9</p></div>
+    <div><h3>Set a goal</h3><p>Pick a number for the year, and earn points and levels as you travel.</p></div>
+  </article>
+</section>
+
+<section class="sheet own" aria-labelledby="own">
+  <div class="wrap">
+    <h2 id="own"><span>No accounts.</span> <span>No ads.</span> <span>No tracking.</span></h2>
+    <dl class="three">
+      <div><dt>On your device</dt><dd>Your trips stay on your iPhone or iPad unless you share them. Waylight has no servers.</dd></div>
+      <div><dt>Your own iCloud</dt><dd>Turn on sync and they’re kept in your private iCloud, which we can’t see.</dd></div>
+      <div><dt>Yours to take</dt><dd>Export everything in one file, or delete it all, whenever you like.</dd></div>
+    </dl>
+    <p><a href="privacy/">Read the privacy policy</a></p>
+  </div>
+</section>
+
+<section class="wrap price" id="plus" aria-labelledby="price">
+  <h2 id="price">Free. <span>With more if you want it.</span></h2>
+  <div class="plans">
+    <div class="card">
+      <h3>Waylight</h3><p class="cost">Free</p>
+      <ul><li>Your whole travel history</li><li>The globe, the passport and every stamp</li><li>Goals, points and levels</li><li>Friends and shared trips</li></ul>
+    </div>
+    <div class="card plus">
+      <h3>Waylight Plus</h3><p class="cost">Try it free for 7 days</p>
+      <ul><li>New trips that add themselves, from your calendar and TripIt</li><li>States and regions abroad</li><li>Every card of your year in review</li><li>More passport themes and boarding passes</li></ul>
+      <p>The trial is on the yearly plan. There’s also monthly, or once for life. Prices are in the app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap faq" id="questions" aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <div>
+    <details><summary>Can I try it without my own trips?</summary><p>Yes. Choose “Or try a sample passport” during setup. It adds invented trips, and one Undo takes them away.</p></details>
+    <details><summary>What if my trips aren’t in my photos or another app?</summary><p>Tap Add, then Add many. Pick a year and tick everywhere you went, or pick a country and tick the years.</p></details>
+    <details><summary>Does Waylight upload my travels?</summary><p>Not to us: we have no servers. They stay on your device, and in your own iCloud if you turn that on. If you invite friends, what you share goes to them through iCloud.</p></details>
+    <details><summary>What do friends see?</summary><p>The countries you’ve been to, and only what else you turn on for them, such as cities. You can stop sharing at any time.</p></details>
+    <details><summary>How do I cancel Plus?</summary><p>In Waylight, go to Settings, Waylight Plus, then Manage subscription. Waylight itself stays free.</p></details>
+    <p><a href="support/">More help</a></p>
+  </div>
+</section>
+</main>
+
+<section class="end" aria-labelledby="end">
+  <h2 id="end">Where have you been?</h2>
+  <p class="go"><a class="button" href="https://apps.apple.com/app/id6849316032">Get Waylight</a><span>Free on the App Store</span></p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="links"><a href="support/">Support</a><a href="privacy/">Privacy policy</a></p>
+    <p>Made by Michael Gardiner. The travels and people shown are invented. Map from Natural Earth.</p>
+    <p>No cookies, analytics or tracking on this page. The countries you tap stay in your browser.</p>
+  </div>
+</footer>
+<script src="page.js" defer></script>
+</body>
+</html>
