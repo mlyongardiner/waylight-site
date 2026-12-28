@@ -6,6 +6,8 @@
         "components": [
           { "/": "/invite", "comment": "An invite to a passport or a trip; the iCloud share is in the # fragment." },
           { "/": "/invite/*", "comment": "The same page with a trailing slash or index.html." },
+          { "/": "/friend", "comment": "A friend link, to ask to see someone's passport; the iCloud share is in the # fragment." },
+          { "/": "/friend/*", "comment": "The same page with a trailing slash or index.html." },
           { "/": "/creator", "comment": "A creator's page; the handle is in the # fragment." },
           { "/": "/creator/*", "comment": "The same page with a trailing slash or index.html." }
         ]
