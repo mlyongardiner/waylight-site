@@ -32,3 +32,13 @@ details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 details p{margin:0 0 16px;color:var(--quiet)}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--quiet)}
 @media (prefers-reduced-motion:reduce){.button{transition:none}.button:active{transform:none;opacity:.75}}
+/* The pages that invite and creator links open. */
+.link .sky{height:clamp(240px,46vh,480px);background:url(img/globe.webp) center 24px/auto 150% no-repeat,linear-gradient(#060914,#151C3C)}
+.link .page{max-width:480px}
+.link header{margin-bottom:4px}
+.buttons{margin:24px 0}
+.buttons .button{margin:12px 0}
+.outlined{border:1.5px solid rgba(255,255,255,.55);background:none;color:var(--words)}
+.muted{color:var(--quiet);font-size:15px}
+.note{padding:12px 16px;border:1px solid var(--line);border-radius:16px;font-size:15px}
+[hidden]{display:none!important}
