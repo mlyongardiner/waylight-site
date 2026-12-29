@@ -26,12 +26,7 @@
     var agent = navigator.userAgent;
     if (/Instagram|FBAN|FBAV|Barcelona|TikTok|musical_ly|Bytedance|Snapchat|Pinterest|LinkedInApp/i.test(agent)
         || (/iPhone|iPad|iPod/.test(agent) && !/Safari\//.test(agent))) {
-      var inside = document.getElementById("inside");
-      // TikTok has no menu for opening the page in Safari.
-      if (/TikTok|musical_ly|Bytedance/i.test(agent)) {
-        inside.textContent = "If a button does nothing, go back, copy the link and open it in Safari.";
-      }
-      inside.hidden = false;
+      document.getElementById("inside").hidden = false;
     }
   });
   // Another link tapped while this page is open changes only the part after #.
