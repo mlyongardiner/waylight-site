@@ -190,22 +190,26 @@ footer p+p{margin-top:6px}
    scrolling, not from the window, which does. They leave out its padding: 84 points on top when narrow, 96 when wide, and the
    gutters. */
 
-/* Closed, and other windows as small: one thing to do under the title, then the whole globe. "Get the app" stays in the menu. */
+/* Closed, and other windows as small: one thing to do under the title, then the globe. "Get the app" stays in the menu.
+   Everything starts at one left edge, the menu's and the address bar's. Centered words look pushed left beside Safari's strip. */
 @container hero (max-width:552px) and (max-height:501px){
-  h1{font-size:min(2.6rem,10.4cqi)}
+  #say{justify-items:start;text-align:left}
+  h1{font-size:min(2.6rem,10.6cqi)}
   #say .lede{margin:12px 0 18px;text-wrap:balance}
   .lede .extra,.live .ask .button{display:none}
-  .live .ask{padding:0;width:min(100%,300px)}
+  .live .ask{padding:0;width:min(100%,342px)}
+  .live .ask select{padding-left:22px;text-align:left;text-align-last:left}
   .mine{margin-top:10px;text-wrap:balance}
 }
 /* The story's heading waits until the story starts, rather than crossing the first screen's words and the globe. */
 .quiet .ten{margin-top:-30svh;height:calc(130svh + 1000px)}
 .quiet .ten h2{opacity:0;transition:opacity .25s}
 .quiet.telling .ten h2{opacity:1}
-.snug .tale{bottom:176px}
-.snug #stamp{width:112px;margin-bottom:8px}
+.snug .ten h2{text-align:left}
+.snug .tale{bottom:176px;text-align:left}
+.snug #stamp{width:112px;margin:0 0 8px auto}
 /* Closed, on its side. */
-@container hero (max-width:552px) and (max-height:336px){h1{font-size:2rem}#say .lede{margin:8px 0 14px}}
+@container hero (max-width:552px) and (max-height:336px){#say{justify-items:center;text-align:center}.live .ask{width:300px}h1{font-size:2rem}#say .lede{margin:8px 0 14px}}
 .across .ten h2{text-align:left;padding-right:50%;font-size:1.75rem}
 .across .tale{right:auto;width:46%;text-align:left}
 .across #stamp{display:none}
